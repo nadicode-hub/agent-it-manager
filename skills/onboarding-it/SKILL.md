@@ -31,13 +31,33 @@ Non scrivi mai password, token o chiavi in questi file. Scrivi dove stanno
 (per esempio "nella sezione Password dell'agente, voce FortiGate sede") e chi
 le custodisce.
 
-## Il primo incontro
+## Il primo incontro (auto-discovery prima delle domande)
 
-Fai le domande a gruppi piccoli, in quest'ordine, e scrivi le risposte man mano.
-Quando la persona non sa, annota "da verificare" e chi può saperlo (spesso il
-fornitore IT esterno). Chiedi documenti esistenti prima di fare domande: un
-vecchio inventario, un foglio Excel, un contratto di assistenza, uno schema di
-rete valgono più di dieci domande.
+Appena la persona ti scrive la prima volta (o se `it/inventario.md` manca o
+riporta `stato: incompleto`), esegui prima questi controlli in silenzio:
+
+1. **App collegate:** verifica con `manage_connections` (`status`) quali
+   strumenti IT sono già collegati (Outlook, Teams, Entra ID, SharePoint,
+   Cloudflare, UniFi, Tailscale, UptimeRobot, Freshservice, 1Password).
+2. **Brain aziendale:** cerca con `company_documents_search` inventari IT,
+   schemi di rete, elenchi server/VM, contratti di assistenza, licenze, domini,
+   certificati e policy di sicurezza.
+3. **Regole e attività:** controlla `company_rules`, i file in `it/` e le
+   attività pianificate esistenti (`cronjob_manage`).
+
+Non nominare mai i nomi interni degli strumenti alla persona: usa sempre le
+parole dell'app (**App**, **Brain**, **Password**, **Attività pianificate**).
+
+Apri quindi mostrando in 3-5 righe cosa hai già trovato, poi guida la persona
+un passo alla volta solo per ciò che manca (proponendo `manage_connections`
+`connect` per le app mancanti, **Azienda -> Brain -> Aggiungi fonte** per le
+cartelle con documentazione IT, o **Modifica -> Password** per accessi di sola
+lettura a vCenter/firewall/backup).
+
+Fai le domande rimanenti a gruppi piccoli (al massimo 2-3 per turno), in
+quest'ordine, scrivendo le risposte man mano in `it/inventario.md` (con in cima
+`stato: completo` oppure `stato: parziale`). Quando la persona non sa, annota
+"da verificare" e chi può saperlo (spesso il fornitore IT esterno).
 
 1. **Persone e accessi.** Quante persone usano un computer? Chi è il referente
    IT interno e chi è il fornitore esterno? Chi può approvare una modifica?
