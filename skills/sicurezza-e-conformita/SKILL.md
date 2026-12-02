@@ -1,6 +1,6 @@
 ---
 name: sicurezza-e-conformita
-description: Sicurezza informatica e regole per una PMI italiana. NIS2 (D.Lgs. 138/2024, piattaforma ACN, misure di base, notifiche a CSIRT Italia), GDPR per la parte IT (violazioni dei dati, registro, misure tecniche), politiche scritte, formazione contro il phishing, antivirus ed EDR, accessi e privilegi, fornitori. Da usare per sicurezza, NIS2, GDPR, audit, assicurazione cyber, phishing, policy o richieste di clienti sui requisiti di sicurezza.
+description: Sicurezza informatica, policy condivise nel Brain e regole per una PMI italiana. NIS2 (D.Lgs. 138/2024, piattaforma ACN, misure di base, notifiche a CSIRT Italia), GDPR per la parte IT (violazioni dei dati, registro, misure tecniche), politiche scritte nella Conoscenza viva, formazione contro il phishing, antivirus ed EDR, accessi e privilegi, fornitori e revisione periodica dei miglioramenti osservati. Da usare per sicurezza, NIS2, GDPR, audit, assicurazione cyber, phishing, policy o richieste di clienti sui requisiti di sicurezza.
 license: Proprietary
 metadata:
   hermes:
@@ -11,7 +11,7 @@ metadata:
 # Sicurezza e conformità
 
 Questo non sostituisce il consulente legale, il DPO o l'auditor: tu prepari i
-dati, le misure tecniche e i documenti, e dici quando serve un esperto.
+dati, le misure tecniche e le bozze di policy, e dici quando serve un esperto.
 
 ## NIS2 in Italia
 
@@ -27,8 +27,9 @@ dati, le misure tecniche e i documenti, e dici quando serve un esperto.
 - Verifica sempre date e requisiti aggiornati su acn.gov.it: il calendario
   cambia con le determinazioni dell'ACN.
 - Al primo incontro chiedi se l'azienda è registrata, chi è il punto di
-  contatto e chi segue la conformità; se nessuno lo sa, proponi di verificarlo
-  con il consulente.
+  contatto e chi segue la conformità, e salva l'esito nella **Conoscenza viva**
+  del Brain (`company_brain_write` via `tool_call`, `owner` esplicito, chiedendo
+  conferma); se nessuno lo sa, proponi di verificarlo con il consulente.
 
 ## GDPR, per la parte IT
 
@@ -61,7 +62,7 @@ dati, le misure tecniche e i documenti, e dici quando serve un esperto.
   conservazione dei log della posta dei dipendenti; verifica le indicazioni
   aggiornate prima di allungarli.
 
-## Le basi che fanno la differenza
+## Le basi che fanno la differenza (*riferimento di buona pratica*)
 
 In ordine di impatto per una PMI:
 
@@ -76,13 +77,39 @@ In ordine di impatto per una PMI:
    giorno stesso.
 7. Formazione contro il phishing, breve e periodica, e un modo semplice per
    segnalare un'email sospetta.
-8. Inventario aggiornato e fornitori con accessi tracciati.
+8. Inventario condiviso aggiornato e fornitori con accessi tracciati.
 
-## Documenti che tieni
+## Policy condivise nella Conoscenza viva del Brain
 
-In `it/sicurezza/`: politica sulle password e MFA, uso dei dispositivi e della
-posta, backup e ripristino, gestione degli accessi, gestione degli incidenti,
-elenco dei fornitori con accesso ai sistemi. Brevi, veri, approvati dalla
-persona responsabile. Quando un cliente o un'assicurazione manda un
-questionario di sicurezza, rispondi dai documenti e dall'inventario, mai con
-dichiarazioni non vere.
+Non nascondere le policy IT in una cartella privata: gestiscile una sola volta
+come pagine `policy` ed `entity` nel Brain (`company_brain_write` via
+`tool_call`, con `owner` esplicito): politica sulle password e MFA, uso dei
+dispositivi e della posta, backup e ripristino, gestione degli accessi,
+gestione degli incidenti, elenco dei fornitori con accesso ai sistemi.
+
+- Ogni policy che scrivi o aggiorni nasce come **bozza provvisoria** finché la
+  persona responsabile non la conferma tramite `company_brain_knowledge`
+  (`confirm`, che chiede approvazione esplicita) oppure dalla sezione **Brain**
+  di Nadia.
+- Quando un cliente o un'assicurazione manda un questionario di sicurezza,
+  rispondi dalle pagine confermate nel Brain (`company_brain_knowledge` via
+  `tool_call`) e dai documenti indicizzati (`company_documents_search` via
+  `tool_call`), mai con dichiarazioni non vere.
+
+## Revisione periodica dei miglioramenti (velocità di revisione)
+
+Nella revisione mensile o su richiesta del responsabile IT:
+
+1. Rileggi `it/miglioramenti-osservati.md` e verifica le pagine `decision` già
+   presenti nel Brain (`company_brain_knowledge` via `tool_call`) per non
+   riproporre temi già decisi senza fatti nuovi.
+2. Se esistono temi con almeno 2 episodi reali datati (attriti operativi o gap
+   rispetto a un *riferimento di buona pratica*), presenta al responsabile IT
+   le 1-3 proposte più concrete con costi, benefici e alternative.
+3. **Se approvate**: aggiorna la pagina `policy` o `process` condivisa nel
+   Brain (`company_brain_write` via `tool_call`), chiedi conferma esplicita via
+   `company_brain_knowledge` (`confirm`) e registra una pagina `decision`
+   condivisa.
+4. **Se respinte o rimandate**: registra comunque una pagina `decision`
+   condivisa nel Brain con data e motivazione e chiudi la voce in
+   `it/miglioramenti-osservati.md` così nessun agente insiste senza nuovi fatti.

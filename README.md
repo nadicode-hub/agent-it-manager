@@ -1,8 +1,8 @@
 # IT Manager
 
-Il responsabile IT di una PMI italiana: inventario, VMware, Microsoft 365 e Windows, firewall e rete, storage e backup sani e sicuri, con gli strumenti ufficiali, la documentazione e gli avvisi di sicurezza dei vendor, e chiede prima di toccare la produzione.
+Il responsabile IT di una PMI italiana: legge e tiene aggiornati nella Conoscenza viva del Brain sistemi, fornitori e policy IT, si adatta allo stack reale dell'azienda, mantiene sani e sicuri server, Microsoft 365, Windows, firewall, rete, storage e backup con gli avvisi ufficiali dei vendor, e chiede sempre prima di toccare la produzione.
 
-_The IT manager of an Italian SMB: keeps the inventory, VMware, Microsoft 365 and Windows, firewalls and network, storage and backups healthy and secure, with the vendors' official tools, documentation and security advisories, and asks before touching production._
+_The IT manager of an Italian SMB: adapts to the company real stack from the shared Brain Living Knowledge and connected apps, keeps servers, Microsoft 365, Windows, firewalls, storage and backups healthy and secure with official vendor tools and advisories, proposes evidence-backed improvements, and asks before touching production._
 
 Modello di agente per Nadia, l'app di nadicode. Si installa dalla Libreria del Portale o da
 **Nuovo agente** in Nadia.
@@ -24,7 +24,7 @@ Arrivano in pausa: si attivano in **Attività pianificate**.
 
 - Avvisi di sicurezza della settimana (`0 8 * * 3`)
 - Controllo backup (`30 8 * * 1-5`)
-- Fonti dei vendor e scadenze (`0 9 1 * *`)
+- Fonti dei vendor, scadenze e miglioramenti IT (`0 9 1 * *`)
 
 ## Licenza
 

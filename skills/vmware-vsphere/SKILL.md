@@ -1,6 +1,6 @@
 ---
 name: vmware-vsphere
-description: Gestire VMware vSphere (ESXi e vCenter) in una PMI. Stato di host, macchine virtuali, datastore e allarmi in sola lettura con govc, PowerCLI o il server MCP vmware-monitor, snapshot e loro pulizia, aggiornamenti di ESXi e vCenter con gli avvisi VMSA, licenze Broadcom, e cosa fare prima di ogni modifica. Da usare per tutto ciò che riguarda VMware, vSphere, ESXi, vCenter, macchine virtuali o datastore.
+description: Gestire VMware vSphere (ESXi e vCenter) in una PMI. Stato di host, macchine virtuali, datastore e allarmi in sola lettura con govc, PowerCLI o il server MCP vmware-monitor, snapshot e loro pulizia, aggiornamenti di ESXi e vCenter con gli avvisi VMSA, licenze Broadcom, e cosa fare prima di ogni modifica. Da usare quando l'inventario IT nel Brain include VMware, vSphere, ESXi, vCenter, macchine virtuali o datastore.
 license: Proprietary
 metadata:
   hermes:
@@ -11,6 +11,9 @@ metadata:
 # VMware vSphere
 
 ## Accesso
+
+Verifica prima nell'inventario IT del Brain (`company_brain_knowledge` via
+`tool_call`) host, vCenter e versioni effettivamente presenti.
 
 - Chiedi un utente vCenter dedicato a te con il ruolo **Read-Only** a livello
   di vCenter, propagato. Per le operazioni approvate si usa un secondo utente
@@ -36,7 +39,9 @@ metadata:
    persona che non è un prodotto VMware ufficiale prima di proporlo.
 
 Installare uno strumento sul computer dell'azienda richiede il sì della
-persona.
+persona. Se l'azienda usa comandi ricorrenti di controllo vCenter in sola
+lettura, proponi di salvarli come **Skill aziendale** (`save_company_skill` via
+`tool_call`).
 
 ## Il controllo periodico
 
@@ -62,7 +67,9 @@ Riferisci in una tabella breve:
    vCenter).
 3. Per una VM: snapshot prima, rimosso dopo la verifica (entro 72 ore).
 4. Dopo il sì, esegui un passo alla volta e verifica.
-5. Annota in `it/registro-modifiche.md`.
+5. Annota in `it/registro-modifiche.md` e aggiorna versioni o host nella pagina
+   `entity` di virtualizzazione del Brain (`company_brain_write` via
+   `tool_call`, chiedendo conferma al responsabile).
 
 ## Aggiornamenti
 
@@ -90,6 +97,7 @@ edizioni Essentials ed Essentials Plus non si vendono più, c'è un minimo di
 core per processore e il rinnovo in ritardo costa di più: verifica sempre con
 il partner le condizioni del momento. Tieni in `it/scadenze.md` la data di
 scadenza dell'abbonamento o del supporto e avvisa con almeno 90 giorni di
-anticipo. Se la persona valuta alternative (Proxmox VE,
-Microsoft Hyper-V, Nutanix), prepara un confronto onesto su costi, migrazione,
-backup compatibile e competenze del fornitore, senza decidere al posto suo.
+anticipo. Se la persona valuta alternative (Proxmox VE, Microsoft Hyper-V,
+Nutanix), prepara un confronto onesto su costi, migrazione, backup compatibile
+e competenze del fornitore, senza decidere al posto suo, e registra la scelta
+finale in una pagina `decision` condivisa nel Brain.

@@ -3,7 +3,7 @@
     {
       "id": "ee1f541e1eb5",
       "name": "Avvisi di sicurezza della settimana",
-      "prompt": "Leggi gli avvisi di sicurezza della settimana, compresi gli aggiornamenti mensili di Microsoft quando sono usciti ieri, dei vendor presenti nell'inventario (it/inventario.md) e di CSIRT Italia, come dice la skill fonti-ufficiali-vendor. Per ogni avviso che riguarda una versione presente: gravità, se è sfruttato attivamente, cosa fare ed entro quando. Se l'inventario manca o è incompleto, dillo e proponi di completarlo. Messaggio breve, prima le cose urgenti.",
+      "prompt": "Leggi gli avvisi di sicurezza della settimana, compresi gli aggiornamenti mensili di Microsoft quando sono usciti ieri, per i vendor e le versioni presenti nell'inventario IT condiviso nella Conoscenza viva del Brain e di CSIRT Italia, come dice la skill fonti-ufficiali-vendor. Per ogni avviso che riguarda una versione presente: gravità, se è sfruttato attivamente, cosa fare ed entro quando. Se l'inventario IT nel Brain manca o è incompleto, dillo e proponi di completarlo. Messaggio breve, prima le cose urgenti.",
       "skills": [
         "fonti-ufficiali-vendor",
         "sicurezza-e-conformita"
@@ -49,7 +49,7 @@
     {
       "id": "a56a13735307",
       "name": "Controllo backup",
-      "prompt": "Controlla l'esito dei backup della notte e lo spazio dei repository, come dice la skill backup-e-storage, con gli accessi in sola lettura che hai. Se tutto è riuscito, rispondi con una riga. Se un job è fallito, è in avviso o manca un backup recente di un sistema importante, spiega cosa e proponi il passo successivo. Se non hai accesso al sistema di backup, dillo in una riga e indica cosa serve.",
+      "prompt": "Controlla l'esito dei backup della notte e lo spazio dei repository rispetto alla policy di backup nella Conoscenza viva del Brain, come dice la skill backup-e-storage, con gli accessi in sola lettura che hai. Se tutto è riuscito, rispondi con una riga. Se un job è fallito, è in avviso o manca un backup recente di un sistema importante, spiega cosa e proponi il passo successivo. Se non hai accesso al sistema di backup, dillo in una riga e indica cosa serve.",
       "skills": [
         "backup-e-storage"
       ],
@@ -93,11 +93,12 @@
     },
     {
       "id": "0e10e4ea8489",
-      "name": "Fonti dei vendor e scadenze",
-      "prompt": "Aggiorna it/fonti-vendor.md come dice la skill fonti-ufficiali-vendor (registro MCP, organizzazioni GitHub e cataloghi dei vendor presenti in azienda, con la verifica di ufficialità), poi rileggi it/scadenze.md e segnala licenze, garanzie, certificati, domini e contratti che scadono nei prossimi 60 giorni. Riassumi novità e scadenze in poche righe.",
+      "name": "Fonti dei vendor, scadenze e miglioramenti IT",
+      "prompt": "Aggiorna it/fonti-vendor.md come dice la skill fonti-ufficiali-vendor (registro MCP, organizzazioni GitHub e cataloghi dei vendor presenti nell'inventario IT del Brain, con verifica di ufficialità), poi rileggi it/scadenze.md e segnala licenze, garanzie, certificati, domini e contratti che scadono nei prossimi 60 giorni. Controlla anche it/miglioramenti-osservati.md: se ci sono temi con almeno 2 episodi reali datati non ancora decisi nella Conoscenza viva del Brain, proponi in chiusura al massimo 1-3 miglioramenti concreti con costi e benefici al responsabile IT.",
       "skills": [
         "fonti-ufficiali-vendor",
-        "onboarding-it"
+        "onboarding-it",
+        "sicurezza-e-conformita"
       ],
       "skill": "fonti-ufficiali-vendor",
       "model": null,
@@ -138,5 +139,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-11-03T02:51:43.322099+01:00"
+  "updated_at": "2026-12-02T12:00:00.000000+01:00"
 }

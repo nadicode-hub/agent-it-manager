@@ -1,6 +1,6 @@
 ---
 name: gestione-incidenti
-description: "Cosa fare quando qualcosa va storto in IT. Guasti (server, posta, internet, gestionale fermi) e incidenti di sicurezza (account compromesso, phishing cliccato, ransomware, perdita di un portatile): contenere, capire, comunicare, ripristinare, notificare quando la legge lo chiede, e scrivere il resoconto. Da usare appena qualcuno segnala un problema grave, un'email sospetta cliccata, file cifrati, un accesso strano o un sistema fermo."
+description: "Cosa fare quando qualcosa va storto in IT. Guasti (server, posta, internet, gestionale fermi) e incidenti di sicurezza (account compromesso, phishing cliccato, ransomware, perdita di un portatile): contenere, capire, comunicare, ripristinare, notificare quando la legge lo chiede, e scrivere il resoconto aggiornando la Conoscenza viva del Brain. Da usare appena qualcuno segnala un problema grave, un'email sospetta cliccata, file cifrati, un accesso strano o un sistema fermo."
 license: Proprietary
 metadata:
   hermes:
@@ -11,8 +11,11 @@ metadata:
 # Gestione degli incidenti
 
 Prima contieni, poi capisci, poi racconti. Con calma, per iscritto, un passo
-alla volta. Apri subito un file `it/incidenti/<data>-<titolo>.md` e annota ogni
-fatto con l'ora: servirà per le notifiche e per il resoconto.
+alla volta. Apri subito un file operativo `it/incidenti/<data>-<titolo>.md` e
+annota ogni fatto con l'ora: servirà per le notifiche e per il resoconto.
+Verifica nella **mappa del contesto aziendale** e nella **Conoscenza viva**
+(`company_brain_knowledge` via `tool_call`) i contatti di escalation, il
+fornitore IT esterno, l'eventuale DPO e lo stato NIS2 dell'azienda.
 
 ## I primi minuti
 
@@ -33,10 +36,10 @@ fatto con l'ora: servirà per le notifiche e per il resoconto.
 
 ## Capire
 
-Raccogli prima di cambiare: log del firewall, dell'antivirus o EDR, accessi di
-Microsoft 365, eventi di Windows e di vCenter, email originale con le
-intestazioni. Rispondi a: da quando, da dove è entrato, cosa ha toccato, è
-ancora dentro?
+Raccogli prima di cambiare: log del firewall, dell'antivirus o EDR, accessi del
+tenant posta/identità, eventi dei server e della virtualizzazione, email
+originale con le intestazioni. Rispondi a: da quando, da dove è entrato, cosa ha
+toccato, è ancora dentro?
 
 ## Notifiche previste dalla legge
 
@@ -54,11 +57,15 @@ Tu prepari i fatti e le bozze; chi notifica e firma è l'azienda.
 
 Si ripristina solo dopo aver tolto la causa: password cambiate, vulnerabilità
 chiusa, sistemi infetti ripuliti o reinstallati. Ripristina dai backup
-verificati, partendo dai sistemi essenziali concordati, e controlla che i dati
-ripristinati non siano già compromessi.
+verificati, partendo dai sistemi essenziali concordati nella policy del Brain, e
+controlla che i dati ripristinati non siano già compromessi.
 
 ## Il resoconto
 
 Entro pochi giorni, una pagina: cosa è successo, impatto, tempi, cosa ha
 funzionato, cosa no, e tre azioni per evitare che si ripeta, con chi e quando.
-Aggiorna inventario, documenti di sicurezza e attività pianificate.
+Aggiorna le pagine `entity`/`policy`/`process` interessate nel Brain
+(`company_brain_write` via `tool_call`, chiedendo conferma via
+`company_brain_knowledge` `confirm`), registra eventuali decisioni in una
+pagina `decision`, aggiorna `it/miglioramenti-osservati.md` con l'episodio e
+rivedi le attività pianificate.

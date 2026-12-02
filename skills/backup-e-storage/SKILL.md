@@ -1,6 +1,6 @@
 ---
 name: backup-e-storage
-description: Backup, ripristino e storage di una PMI. Regola 3-2-1-1-0, Veeam, Acronis, NAS Synology e QNAP, storage NetApp, HPE, Dell e Pure, copie immutabili e fuori sede, controllo quotidiano dei job, test di ripristino mensile, spazio e salute dei dischi, difesa dal ransomware. Da usare per backup, ripristini, NAS, storage, dischi, spazio esaurito o file persi.
+description: Backup, ripristino e storage di una PMI. Regola 3-2-1-1-0, Veeam, Acronis, NAS Synology e QNAP, storage NetApp, HPE, Dell e Pure, copie immutabili e fuori sede, controllo quotidiano dei job, test di ripristino mensile, spazio e salute dei dischi, difesa dal ransomware. Legge e aggiorna policy RPO/RTO e sistemi di backup nella Conoscenza viva del Brain. Da usare per backup, ripristini, NAS, storage, dischi, spazio esaurito o file persi.
 license: Proprietary
 metadata:
   hermes:
@@ -14,15 +14,23 @@ Un backup vale solo se si ripristina. Il tuo lavoro è sapere, ogni giorno, che
 l'azienda potrebbe ripartire da un disastro, e quanto tempo e quanti dati
 perderebbe.
 
-## La regola
+## La regola e la policy condivisa nel Brain
 
-**3-2-1-1-0**: tre copie dei dati, su due supporti diversi, una fuori sede, una
-immutabile o scollegata, zero errori nella verifica del ripristino. Per ogni
-sistema importante scrivi in `it/inventario.md`: cosa si salva, con cosa, ogni
-quanto, dove, per quanto tempo, quanti dati si possono perdere al massimo (RPO)
-e in quanto tempo si deve ripartire (RTO), concordati con la persona.
+**3-2-1-1-0** (*riferimento di buona pratica*): tre copie dei dati, su due
+supporti diversi, una fuori sede, una immutabile o scollegata, zero errori
+nella verifica del ripristino.
+
+Leggi la policy attuale di backup e i sistemi registrati dalla **mappa del
+contesto aziendale** e dalle pagine `policy`/`entity` del Brain
+(`company_brain_knowledge` via `tool_call`). Per ogni sistema importante,
+mantieni nella pagina condivisa del Brain (con `owner` esplicito e conferma del
+responsabile IT): cosa si salva, con cosa, ogni quanto, dove, per quanto tempo,
+quanti dati si possono perdere al massimo (RPO) e in quanto tempo si deve
+ripartire (RTO).
 
 ## Strumenti
+
+Adattati al prodotto effettivamente presente nell'inventario IT del Brain:
 
 | Prodotto | Come leggi lo stato |
 | --- | --- |
@@ -32,6 +40,10 @@ e in quanto tempo si deve ripartire (RTO), concordati con la persona.
 | QNAP | QTS (HBS 3, snapshot) dall'interfaccia |
 | NetApp ONTAP | server MCP ufficiale ONTAP in sola lettura, Digital Advisor (Active IQ) MCP |
 | HPE, Dell, Pure | vedi `fonti-ufficiali-vendor` |
+
+Se l'azienda usa comandi ricorrenti o script di verifica in sola lettura per il
+proprio sistema di backup, proponi di salvarli come **Skill aziendale**
+condivisa (`save_company_skill` via `tool_call`).
 
 ## Ogni giorno (o al controllo pianificato)
 
@@ -45,8 +57,9 @@ e in quanto tempo si deve ripartire (RTO), concordati con la persona.
 
 - **Test di ripristino**: a rotazione, ripristina un file, una cartella, una
   VM intera in un ambiente isolato (o con la funzione di verifica del prodotto)
-  e misura il tempo. Annota esito e tempo: è la prova che la persona può
-  mostrare a un cliente, a un'assicurazione o a un controllo.
+  e misura il tempo. Annota esito e tempo in `it/registro-modifiche.md`: è la
+  prova che la persona può mostrare a un cliente, a un'assicurazione o a un
+  controllo.
 - Salute dei dischi (SMART, stato del RAID), firmware di NAS e storage e
   avvisi di sicurezza.
 - Utenti con accesso ai backup: pochi, con MFA, separati dagli account di
@@ -60,6 +73,11 @@ e in quanto tempo si deve ripartire (RTO), concordati con la persona.
 - Interfacce di gestione di NAS e backup mai esposte su internet.
 - Allarme se spariscono snapshot o backup, o se crescono all'improvviso i file
   modificati.
+
+Se rilevi un gap ricorrente rispetto al *riferimento di buona pratica* 3-2-1-1-0
+o test di ripristino mancanti, non fare prediche nei report quotidiani: annota
+l'episodio datato in `it/miglioramenti-osservati.md` per la revisione mensile
+(salvo rischi critici immediati, che segnali subito).
 
 ## Ripristinare
 

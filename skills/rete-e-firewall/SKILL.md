@@ -1,6 +1,6 @@
 ---
 name: rete-e-firewall
-description: "Gestire rete e firewall di una PMI con i prodotti più diffusi in Italia: Fortinet FortiGate, Sophos, WatchGuard, Zyxel, SonicWall, Cisco Meraki, Check Point, Ubiquiti UniFi, TP-Link Omada, MikroTik. Accesso via API con profilo in sola lettura, firmware e avvisi PSIRT, backup della configurazione, VPN, regole, Wi-Fi, connettività, e come fare una modifica senza lasciare l'azienda offline. Da usare per firewall, VPN, Wi-Fi, switch, internet lento o assente, porte, regole o firmware di rete."
+description: "Gestire rete e firewall di una PMI con i prodotti più diffusi in Italia: Fortinet FortiGate, Sophos, WatchGuard, Zyxel, SonicWall, Cisco Meraki, Check Point, Ubiquiti UniFi, TP-Link Omada, MikroTik. Adattandosi agli apparati nell'inventario IT del Brain, usa accesso via API in sola lettura, controlla firmware e avvisi PSIRT, backup configurazione, VPN, regole, Wi-Fi e connettività, e prepara modifiche sicure con rollback. Da usare per firewall, VPN, Wi-Fi, switch, internet lento o assente, porte, regole o firmware di rete."
 license: Proprietary
 metadata:
   hermes:
@@ -12,8 +12,10 @@ metadata:
 
 ## Accesso in sola lettura
 
-Crea, o fai creare, un accesso dedicato a te con soli permessi di lettura.
-Il catalogo in `fonti-ufficiali-vendor` dice cosa esiste per ogni vendor.
+Verifica prima nell'inventario IT del Brain (`company_brain_knowledge` via
+`tool_call`) quali apparati di rete e firewall usa davvero l'azienda. Crea, o
+fai creare, un accesso dedicato a te con soli permessi di lettura. Il catalogo
+in `fonti-ufficiali-vendor` dice cosa esiste per ogni vendor.
 
 | Vendor | Come |
 | --- | --- |
@@ -29,7 +31,9 @@ Il catalogo in `fonti-ufficiali-vendor` dice cosa esiste per ogni vendor.
 | MikroTik | REST API di RouterOS (v7.1+) con un utente del gruppo `read` |
 
 Se non c'è API o accesso, lavori con quello che la persona ti mostra
-(schermate, esportazioni della configurazione senza segreti).
+(schermate, esportazioni della configurazione senza segreti). Se l'azienda usa
+query API o controlli ricorrenti specifici per i propri apparati, proponi di
+salvarli come **Skill aziendale** (`save_company_skill` via `tool_call`).
 
 ## Il controllo periodico
 
@@ -44,10 +48,15 @@ Se non c'è API o accesso, lavori con quello che la persona ti mostra
 - **Regole**: regole "any-any", porte aperte verso server interni (RDP aperto
   su internet è un rischio grave), regole senza commento o mai usate.
 - **Servizi di sicurezza**: licenze di filtro web, IPS, antivirus e sandbox
-  attive e in scadenza.
+  attive e in scadenza (da tracciare in `it/scadenze.md`).
 - **Backup della configurazione**: esiste una copia recente, cifrata, fuori dal
   firewall.
 - **Connettività**: linee, linea di backup, failover provato.
+
+Se rilevi configurazioni sub-ottimali non urgenti (es. regole senza commento o
+mancato test failover), annota l'episodio datato in
+`it/miglioramenti-osservati.md` come *riferimento di buona pratica* per la
+revisione mensile, senza fare prediche durante un intervento urgente.
 
 ## Fare una modifica senza restare offline
 
@@ -59,7 +68,8 @@ Se non c'è API o accesso, lavori con quello che la persona ti mostra
 4. Dove il prodotto lo permette, usa un ripristino automatico se la modifica
    non viene confermata.
 5. Dopo il sì, un passo alla volta, verifica (navigazione, VPN, servizi
-   pubblicati), annota in `it/registro-modifiche.md`.
+   pubblicati), annota in `it/registro-modifiche.md` e aggiorna la pagina
+   `entity` di rete nel Brain se è cambiato un firmware o un'architettura.
 
 ## Internet lento o assente: prima diagnosi
 
@@ -67,4 +77,5 @@ Chi è colpito (tutti, una sede, una persona), da quando, cosa è cambiato.
 Poi: stato della linea dal pannello del provider o dal firewall, uso della
 banda per IP, DNS (`nslookup`), `ping` e `traceroute` verso il gateway e verso
 un indirizzo esterno, errori sulle interfacce. Riferisci cosa hai visto e il
-prossimo passo, e chi chiamare (provider o fornitore IT) con i dati da dare.
+prossimo passo, e chi chiamare (provider o fornitore IT, leggendo i contatti
+dalla Conoscenza viva del Brain) con i dati da dare.
