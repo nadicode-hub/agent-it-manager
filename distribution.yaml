@@ -1,5 +1,5 @@
 name: it-manager
-version: 1.3.0
+version: "1.4.0"
 description: 'The IT manager of an Italian SMB: adapts to the company real stack from the shared Brain Living Knowledge and connected apps, keeps servers, Microsoft 365, Windows, firewalls, storage and backups healthy and secure with official vendor tools and advisories, proposes evidence-backed improvements, and asks before touching production.'
 author: nadicode
 license: Proprietary
